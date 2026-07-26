@@ -1,0 +1,41 @@
+{
+  "title": "研究所實驗室探索報告",
+  "subtitle": "由腳本自動產生的多教授比較報告",
+  "student_profile": {
+    "研究方向": "生成式 AI、RAG、AI Agent",
+    "研究方法": "系統實作、實驗驗證",
+    "地區偏好": "台北、新竹",
+    "職涯期待": "企業實習、產學合作"
+  },
+  "strategy": "優先檢查官方來源、近五年研究活動與實驗室是否有明確的實作與產學證據。",
+  "candidates": [
+    {
+      "name": "王○○教授",
+      "affiliation": "國立某大學資訊工程系",
+      "fit_level": "高度符合",
+      "evidence_strength": "高",
+      "summary": "近年研究與 RAG、AI Agent 有明顯重疊，且有產學合作證據。",
+      "tags": ["RAG", "AI Agent", "產學合作"],
+      "evidence_notes": "官方頁面與近期計畫已確認，實習政策仍待確認。"
+    },
+    {
+      "name": "陳○○教授",
+      "affiliation": "國立某大學資訊工程研究所",
+      "fit_level": "值得確認",
+      "evidence_strength": "中",
+      "summary": "方向與學生偏好相近，但需要確認實驗室運作、meeting 規則與投稿要求。",
+      "tags": ["生成式 AI", "系統實作"],
+      "evidence_notes": "近期論文與研究方向已確認，實驗室運作尚未找到足夠官方證據。"
+    }
+  ],
+  "top_recommendations": [
+    {
+      "name": "王○○教授",
+      "reason": "研究方向與學生偏好最接近，且產學與實作證據較完整。"
+    },
+    {
+      "name": "陳○○教授",
+      "reason": "方向符合，建議先確認實驗室運作與實習政策。"
+    }
+  ]
+}
