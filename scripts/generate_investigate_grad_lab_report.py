@@ -22,7 +22,7 @@ def write_output(html: str, output_path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate a HTML report for one professor or lab")
-    parser.add_argument("--input", type=Path, default=Path("examples/investigate-grad-lab-sample.json"))
+    parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=Path("output/investigate-grad-lab-report.html"))
     parser.add_argument("--open", action="store_true", help="Open the generated report in the default browser")
     args = parser.parse_args()

@@ -12,8 +12,8 @@ A starter agent-skills repository for helping students find and investigate Taiw
 Run the scripts from the repository root:
 
 ```bash
-python scripts/generate_find_grad_labs_report.py --input examples/find-grad-labs-sample.json --output output/find-grad-labs-report.html
-python scripts/generate_investigate_grad_lab_report.py --input examples/investigate-grad-lab-sample.json --output output/investigate-grad-lab-report.html
+python scripts/generate_find_grad_labs_report.py --input <your-data.json> --output output/find-grad-labs-report.html
+python scripts/generate_investigate_grad_lab_report.py --input <your-data.json> --output output/investigate-grad-lab-report.html
 ```
 
 ## Repository structure
@@ -21,13 +21,9 @@ python scripts/generate_investigate_grad_lab_report.py --input examples/investig
 - skills/find-grad-labs/SKILL.md
 - skills/find-grad-labs/HTML-REPORT.md
 - skills/find-grad-labs/EVIDENCE-RULES.md
-- skills/find-grad-labs/examples/report-example.html
 - skills/investigate-grad-lab/SKILL.md
 - skills/investigate-grad-lab/HTML-REPORT.md
 - skills/investigate-grad-lab/EVIDENCE-RULES.md
-- skills/investigate-grad-lab/examples/report-example.html
 - scripts/report_templates.py
 - scripts/generate_find_grad_labs_report.py
 - scripts/generate_investigate_grad_lab_report.py
-- examples/find-grad-labs-sample.json
-- examples/investigate-grad-lab-sample.json
