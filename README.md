@@ -87,6 +87,20 @@ Copy-Item -Recurse tw-grad-lab-skills\skills\investigate-grad-lab "$HOME\.claude
 > 這兩個技能都設了 `disable-model-invocation: true`，代表**只會在你明確輸入指令時執行**，
 > 不會被自動觸發。
 
+### 在 Codex 使用
+
+`skills` CLI 也支援 Codex，安裝時選 Codex，或直接指定：
+
+```bash
+npx skills add reedlin2002/tw-grad-lab-skills --agent codex
+```
+
+在 Codex 中改用 `$` 呼叫（或用 `/skills` 選單）：`$find-grad-labs`、`$investigate-grad-lab`。
+
+> Claude 的 `disable-model-invocation` 是 Claude 專屬設定、Codex 不吃。為了在 Codex 也維持
+> 「只在明確呼叫時執行」，每個技能都附了 `agents/openai.yaml`
+> （`policy.allow_implicit_invocation: false`）作為對應設定。
+
 ## 專案結構
 
 ```
@@ -95,10 +109,12 @@ skills/
     SKILL.md               #   主要說明與流程
     HTML-REPORT.md         #   報告結構
     EVIDENCE-RULES.md      #   證據與來源規範
+    agents/openai.yaml     #   Codex 設定（維持手動呼叫）
   investigate-grad-lab/    # /investigate-grad-lab 技能
     SKILL.md
     HTML-REPORT.md
     EVIDENCE-RULES.md
+    agents/openai.yaml
 docs/                      # 產品原則與來源政策
 ```
 

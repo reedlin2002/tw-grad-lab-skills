@@ -1,0 +1,8 @@
+# Codex-specific config (optional). SKILL.md's `disable-model-invocation: true` is
+# Claude-specific and ignored by Codex, so we set the equivalent policy here:
+# only run when explicitly invoked (e.g. `$find-grad-labs`), never auto-triggered.
+interface:
+  display_name: "Find Grad Labs"
+  short_description: "探索合適的台灣研究所實驗室，並產生附證據的 HTML 報告"
+policy:
+  allow_implicit_invocation: false
