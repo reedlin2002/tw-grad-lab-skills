@@ -1,29 +1,109 @@
 # tw-grad-lab-skills
 
-A starter agent-skills repository for helping students find and investigate Taiwanese graduate labs and professors.
+> **一點小小的心路歷程**
+>
+> 我自己也在準備研究所，找實驗室的時候常常覺得資訊很散：教授的研究方向、實驗室的風氣、
+> 到底適不適合我，都得東翻西找。所以我做了這個 skill，想用比較有系統的方式，
+> 快速找到**「可能」**適合我的教授與實驗室——它不是幫我做決定，而是幫我少走一點冤枉路、
+> 先把候選名單整理清楚；剩下的，還是要自己去寫信、去面談確認。
+> 如果你也正在找研究所，希望它對你也有幫助 🙌
 
-## What this repo contains
+幫助學生尋找並深入了解**台灣研究所實驗室與教授**的 Agent Skills。
 
-- /find-grad-labs: discover graduate labs that fit a student's research interests and working-style preferences.
-- /investigate-grad-lab: investigate a specific professor or lab and produce an evidence-backed HTML profile.
+兩個可在 Claude Code（或其他支援 Agent Skills 的工具）中用斜線指令呼叫的技能：
 
-## How to generate reports
+- **`/find-grad-labs`** — 依研究興趣、指導風格與地區偏好，探索合適的研究所實驗室，
+  並產生附證據的 HTML 報告。
+- **`/investigate-grad-lab`** — 針對特定教授或實驗室做深入調查，產生有憑有據的 HTML 側寫。
 
-Run the scripts from the repository root:
+## 需求
+
+- [Node.js](https://nodejs.org/)（安裝時會用到 `npx`）。
+- 任一支援 Agent Skills 的 coding agent，例如 [Claude Code](https://claude.com/claude-code)
+  （`skills` CLI 也支援 Codex、Cursor 等 70+ 種 agent）。
+- **不需要 Python** — 報告由 agent 依技能說明直接產生。
+
+## 安裝
+
+用 [`skills`](https://github.com/vercel-labs/skills) CLI 一行安裝，過程會問你要裝哪些技能、
+裝到哪個 agent：
 
 ```bash
-python scripts/generate_find_grad_labs_report.py --input <your-data.json> --output output/find-grad-labs-report.html
-python scripts/generate_investigate_grad_lab_report.py --input <your-data.json> --output output/investigate-grad-lab-report.html
+npx skills add reedlin2002/tw-grad-lab-skills
 ```
 
-## Repository structure
+先看看這個 repo 有哪些技能：
 
-- skills/find-grad-labs/SKILL.md
-- skills/find-grad-labs/HTML-REPORT.md
-- skills/find-grad-labs/EVIDENCE-RULES.md
-- skills/investigate-grad-lab/SKILL.md
-- skills/investigate-grad-lab/HTML-REPORT.md
-- skills/investigate-grad-lab/EVIDENCE-RULES.md
-- scripts/report_templates.py
-- scripts/generate_find_grad_labs_report.py
-- scripts/generate_investigate_grad_lab_report.py
+```bash
+npx skills add reedlin2002/tw-grad-lab-skills --list
+```
+
+只裝其中一個：
+
+```bash
+npx skills add reedlin2002/tw-grad-lab-skills --skill find-grad-labs
+npx skills add reedlin2002/tw-grad-lab-skills --skill investigate-grad-lab
+```
+
+### 管理已安裝的技能
+
+```bash
+npx skills list      # 列出已安裝的技能
+npx skills update    # 更新到最新版
+npx skills remove    # 移除技能
+```
+
+### 手動安裝（備援）
+
+不想用 CLI，也可以把技能資料夾直接複製到 agent 的 skills 目錄。以 Claude Code 為例，
+全域放 `~/.claude/skills/`、單一專案放 `<專案>/.claude/skills/`：
+
+```bash
+git clone https://github.com/reedlin2002/tw-grad-lab-skills.git
+cp -r tw-grad-lab-skills/skills/find-grad-labs       ~/.claude/skills/
+cp -r tw-grad-lab-skills/skills/investigate-grad-lab ~/.claude/skills/
+```
+
+Windows (PowerShell)：
+
+```powershell
+git clone https://github.com/reedlin2002/tw-grad-lab-skills.git
+Copy-Item -Recurse tw-grad-lab-skills\skills\find-grad-labs       "$HOME\.claude\skills\"
+Copy-Item -Recurse tw-grad-lab-skills\skills\investigate-grad-lab "$HOME\.claude\skills\"
+```
+
+## 使用
+
+在你的 agent 中輸入斜線指令：
+
+```
+/find-grad-labs
+/investigate-grad-lab
+```
+
+`/find-grad-labs` 會先問你研究領域、**就讀學校與成績**、地區、指導風格等問題，
+接著搜尋並比較實驗室，最後產生一份 HTML 報告並自動開啟。
+
+> 這兩個技能都設了 `disable-model-invocation: true`，代表**只會在你明確輸入指令時執行**，
+> 不會被自動觸發。
+
+## 專案結構
+
+```
+skills/
+  find-grad-labs/          # /find-grad-labs 技能
+    SKILL.md               #   主要說明與流程
+    HTML-REPORT.md         #   報告結構
+    EVIDENCE-RULES.md      #   證據與來源規範
+  investigate-grad-lab/    # /investigate-grad-lab 技能
+    SKILL.md
+    HTML-REPORT.md
+    EVIDENCE-RULES.md
+docs/                      # 產品原則與來源政策
+```
+
+每個技能都是一個含 `SKILL.md`（YAML frontmatter 具備 `name`、`description`）的資料夾，
+符合 Agent Skills 標準，因此可被 `skills` CLI 自動安裝。
+
+> 備註：`scripts/` 內的 Python 檔案是早期版本的報告產生器，安裝與使用技能都不需要，
+> 可忽略（未來可能移除）。
