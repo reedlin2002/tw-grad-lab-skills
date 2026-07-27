@@ -120,6 +120,3 @@ docs/                      # 產品原則與來源政策
 
 每個技能都是一個含 `SKILL.md`（YAML frontmatter 具備 `name`、`description`）的資料夾，
 符合 Agent Skills 標準，因此可被 `skills` CLI 自動安裝。
-
-> 備註：`scripts/` 內的 Python 檔案是早期版本的報告產生器，安裝與使用技能都不需要，
-> 可忽略（未來可能移除）。
